@@ -1,20 +1,20 @@
 [
   {
-    "guid": "8494f18f-6903-4e0b-aec2-83411120fbd4",
-    "name": "PixPlus",
-    "description": "Tema oscuro (ElegantFin + Bubble Menu), Media Bar aleatoria, Top 10 por género, Géneros, etiquetas Nuevo, botón de saltar intro y más.",
-    "overview": "Tema, Media Bar y extras estilo plataforma de streaming.",
-    "owner": "AmCK177",
-    "category": "General",
-    "imageUrl": "https://raw.githubusercontent.com/AmCK177/PixPlus/main/image.png",
-    "versions": [
+    “guid”: “8494f18f-6903-4e0b-aec2-83411120fbd4”,
+    “name”: “PixPlus”,
+    “description”: “Tema oscuro para Jellyfin con Top 10 por género, Géneros, etiquetas Nuevo, botón de saltar intro y más.”,
+    “overview”: “Tema, Media Bar y extras estilo plataforma de streaming.”,
+    “owner”: “AmCK177”,
+    “category”: “General”,
+    “imageUrl”: “https://raw.githubusercontent.com/AmCK177/PixPlus/main/image.png”,
+    “versions”: [
       {
-        "version": "1.5.0.0",
-        "changelog": "Primera versión pública: tema, Media Bar, Top 10, Géneros, etiquetas Nuevo, saltar intro y pantalla de perfiles.",
-        "targetAbi": "10.10.0.0",
-        "sourceUrl": "https://github.com/AmCK177/PixPlus/releases/download/v1.5.0.0/PixPlus-1.5.0.0.zip",
-        "checksum": "REEMPLAZAR_CON_MD5_DEL_ZIP",
-        "timestamp": "2026-12-27T00:00:00Z"
+        “version”: “1.5.0.1”,
+        “changelog”: “Primera versión pública.”,
+        “targetAbi”: “10.10.0.0”,
+        “sourceUrl”: “https://github.com/AmCK177/PixPlus/releases/download/v1.5.0.1/PixPlus-1.5.0.1.zip”,
+        “checksum”: “eb8976c4a2b2bc3e3ff0328f43faa15a”,
+        “timestamp”: “2026-12-27T00:00:00Z”
       }
     ]
   }
