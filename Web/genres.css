@@ -1,0 +1,94 @@
+/* PixPlus: sección "Géneros" integrada en el inicio (Inicio / Favoritos / Géneros). */
+
+/* Botón de la barra superior: igual que Inicio / Favoritos */
+.sectionTabs .nfx-tabbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    height: 2.5em;
+    margin: 0.25em 0.5em;
+    padding: 0 1.25em;
+    border: 0;
+    border-radius: var(--largeRadius, 1em);
+    background-color: var(--darkerGradientPointAlpha, rgba(17, 24, 39, 0.85));
+    color: var(--textColor, #d1d5db);
+    font: inherit;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    vertical-align: middle;
+}
+.sectionTabs .nfx-tabbtn svg { width: 1.15em; height: 1.15em; }
+.sectionTabs .nfx-tabbtn:hover { color: #f5f5f5; }
+/* Seleccionado: fondo blanco como la pestaña activa */
+.sectionTabs .nfx-tabbtn.nfx-on { background-color: var(--textColor, #fff); color: #000; }
+/* Mientras Géneros está abierto, Inicio/Favoritos se ven como no seleccionados */
+html.nfx-genres-open .sectionTabs:has(#nfx-tabbtn) .emby-tab-button-active {
+    background-color: var(--darkerGradientPointAlpha, rgba(17, 24, 39, 0.85));
+    color: var(--textColor, #d1d5db);
+}
+@media (max-width: 75em) {
+    .layout-mobile .sectionTabs .nfx-tabbtn:last-child { margin-right: var(--sidePadding, 3.3%); }
+}
+
+/* Panel: dentro de la página de inicio, sustituye al contenido de la pestaña activa */
+#nfx-genres { display: none; }
+html.nfx-genres-open #indexPage #nfx-genres,
+html.nfx-genres-open .homePage #nfx-genres { display: block; }
+html.nfx-genres-open #indexPage .pageTabContent,
+html.nfx-genres-open .homePage .pageTabContent { display: none !important; }
+#nfx-genres [hidden] { display: none !important; }
+
+.nfx-ginner { padding: 0.8em var(--sidePadding, 3.3%) 4em; }
+
+.nfx-gpills { position: relative; display: flex; flex-wrap: wrap; gap: 0.5em; margin-bottom: 1.2em; }
+.nfx-gpill {
+    padding: 0.45em 1.1em;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.nfx-gpill:hover, .nfx-gpill:focus-visible { background: rgba(255, 255, 255, 0.2); }
+.nfx-gpill.nfx-on { background: var(--activeColor, #775bf4); border-color: transparent; font-weight: 700; }
+.nfx-gpill.nfx-gmore { background: transparent; border-style: dashed; font-weight: 600; }
+
+.nfx-ghead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8em 1.5em;
+    margin-bottom: 1em;
+}
+.nfx-gcount { font-size: 1.1em; font-weight: 600; opacity: 0.85; }
+.nfx-gcontrols { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8em; }
+.nfx-gtabs { display: inline-flex; gap: 0.4em; }
+.nfx-gtab {
+    padding: 0.4em 1.1em;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.nfx-gtab:hover { background: rgba(255, 255, 255, 0.12); }
+.nfx-gtab.nfx-on { background: #fff; border-color: #fff; color: #111; font-weight: 700; }
+.nfx-gsort {
+    padding: 0.45em 0.9em;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: var(--selectorBackgroundColor, #374151);
+    color: inherit;
+    font: inherit;
+}
+.nfx-glist { justify-content: flex-start; }
+.nfx-gstatus { padding: 1.5em 0; text-align: center; opacity: 0.65; }
+.nfx-gsentinel { height: 1px; }
+
+@media (max-width: 700px) {
+    .nfx-gpill { padding: 0.4em 0.95em; }
+}

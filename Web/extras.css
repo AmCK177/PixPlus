@@ -1,0 +1,72 @@
+/* PixPlus: extras estilo plataforma de streaming
+   (etiquetas Nuevo, pestaña Novedades, filas "Porque viste", botón de saltar intro, pantalla de perfiles). */
+
+/* ---- Etiquetas "Nuevo" / "Nuevo episodio" ---- */
+.nfx-newtag {
+    position: absolute;
+    top: 0.45em;
+    right: 0.45em;
+    z-index: 3;
+    padding: 0.18em 0.6em;
+    border: var(--defaultLighterBorder, 1px solid rgba(255, 255, 255, 0.25));
+    border-radius: 999px;
+    background: var(--btnSubmitColor, #1f50bd);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+}
+
+/* ---- Pestaña "Novedades": misma mecánica que Géneros (dentro de la página de inicio) ---- */
+#nfx-news { display: none; }
+html.nfx-news-open #indexPage #nfx-news,
+html.nfx-news-open .homePage #nfx-news { display: block; }
+html.nfx-news-open #indexPage .pageTabContent,
+html.nfx-news-open .homePage .pageTabContent { display: none !important; }
+html.nfx-news-open .sectionTabs:has(#nfx-newsbtn) .emby-tab-button-active {
+    background-color: var(--darkerGradientPointAlpha, rgba(17, 24, 39, 0.85));
+    color: var(--textColor, #d1d5db);
+}
+.nfx-ntitle { margin: 1em 0 0.6em; font-size: 1.5rem; font-weight: 700; }
+
+/* ---- Botón "Saltar intro" / "Siguiente episodio" ---- */
+.nfx-skip {
+    position: fixed;
+    right: 3%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 7.5em);
+    z-index: 100000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.7em 1.5em;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+.nfx-skip[hidden] { display: none; }
+.nfx-skip svg { width: 1.3em; height: 1.3em; }
+.nfx-skip:hover, .nfx-skip:focus-visible { background: #e5e7eb; color: #000; }
+
+/* ---- Pantalla de perfiles ---- */
+html.nfx-profiles #loginPage .nfx-who {
+    margin: 1em 0 0.8em;
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+}
+html.nfx-profiles #loginPage #divUsers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5em;
+}
+html.nfx-profiles #loginPage #divUsers .card { width: 9em !important; max-width: 40vw; }
+html.nfx-profiles #loginPage #divUsers .cardImageContainer { border-radius: 0.6em; }
+html.nfx-profiles #loginPage #divUsers .cardText { text-align: center; font-size: 1.05em; }

@@ -1,0 +1,13 @@
+/* PixPlus: ajustes mínimos sobre ElegantFin.
+   Tamaños, columnas, separaciones y zoom de las tarjetas son los de ElegantFin.
+   Aquí solo se corrige el recorte de esquinas al pasar el cursor. */
+
+:root { --nfx-accent: var(--activeColor, #775bf4); }
+
+/* Obliga a recortar con las esquinas redondeadas cuando la tarjeta se escala */
+.cardScalable {
+    isolation: isolate;
+    transform: translateZ(0);
+}
+.cardImageContainer,
+.cardOverlayContainer { border-radius: inherit; }

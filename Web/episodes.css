@@ -1,0 +1,113 @@
+/* Panel de episodios: el tamaño del texto se adapta a la pantalla (em relativo al panel). */
+.nfx-ep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.nfx-ep-btn svg { width: 1.7em; height: 1.7em; }
+.nfx-ep-floating { position: absolute; right: 1em; top: 1em; z-index: 5; color: #fff; }
+
+.nfx-ep-backdrop { position: fixed; inset: 0; z-index: 100000; background: transparent; }
+
+.nfx-ep-panel {
+    position: fixed;
+    right: max(1.2vw, env(safe-area-inset-right));
+    bottom: 7em;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    width: min(46em, 46vw);
+    max-height: min(70vh, 38em);
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.2em;
+    background: linear-gradient(160deg, var(--lighterGradientPointAlpha, rgba(29, 38, 53, 0.92)), var(--darkerGradientPointAlpha, rgba(17, 24, 39, 0.96)));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: clamp(12px, 1.05vw, 16px);
+    outline: none;
+}
+
+.nfx-ep-header { display: flex; align-items: center; gap: 0.8em; padding: 1em 1.2em 0.6em; }
+.nfx-ep-title { flex: 1; margin: 0; font-size: 1.7em; font-weight: 700; }
+.nfx-ep-time { font-size: 0.95em; opacity: 0.85; white-space: nowrap; }
+
+.nfx-ep-list { overflow-y: auto; padding: 0 0.6em 0.8em; overscroll-behavior: contain; }
+.nfx-ep-row { border-radius: 0.9em; }
+.nfx-ep-row.nfx-open { background: rgba(255, 255, 255, 0.1); }
+.nfx-ep-head { display: flex; align-items: center; gap: 0.7em; padding: 0.55em 0.6em; }
+.nfx-ep-num { min-width: 1.4em; font-weight: 700; opacity: 0.9; text-align: right; }
+.nfx-ep-name {
+    flex: 1;
+    min-width: 0;
+    padding: 0.3em 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nfx-current .nfx-ep-name { color: var(--activeColor, #9d8bff); }
+.nfx-ep-actions { display: flex; align-items: center; gap: 0.2em; }
+
+.nfx-ep-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4em;
+    height: 2.4em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+}
+.nfx-ep-icon svg { width: 1.35em; height: 1.35em; }
+.nfx-ep-icon:hover, .nfx-ep-icon:focus-visible { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.nfx-ep-seen.nfx-on { color: #4ade80; }
+.nfx-ep-fav.nfx-on { color: #ff5d7c; }
+.nfx-ep-back svg { width: 1.6em; height: 1.6em; }
+
+.nfx-ep-detail { display: none; padding: 0 0.9em 0.9em 2.9em; }
+.nfx-open .nfx-ep-detail { display: block; }
+.nfx-ep-meta { display: flex; flex-wrap: wrap; gap: 0.5em 1.1em; margin-bottom: 0.7em; font-weight: 600; opacity: 0.92; }
+.nfx-ep-body { display: flex; gap: 1em; align-items: flex-start; }
+.nfx-ep-thumb { flex: 0 0 38%; width: 38%; border-radius: 0.7em; aspect-ratio: 16 / 9; object-fit: cover; background: rgba(0, 0, 0, 0.3); }
+.nfx-ep-overview { flex: 1; margin: 0; line-height: 1.45; opacity: 0.92; }
+
+/* Tabletas y móviles: hoja inferior a todo el ancho, texto contenido */
+@media (max-width: 900px) {
+    .nfx-ep-panel { width: min(40em, 92vw); }
+}
+@media (max-width: 700px) {
+    .nfx-ep-panel {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 68vh;
+        border-radius: 1.2em 1.2em 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        font-size: 14px;
+    }
+    .nfx-ep-title { font-size: 1.35em; }
+    .nfx-ep-detail { padding-left: 0.9em; }
+    .nfx-ep-body { flex-direction: column; }
+    .nfx-ep-thumb { flex-basis: auto; width: 100%; }
+    .nfx-ep-icon { width: 2.8em; height: 2.8em; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    .nfx-ep-panel { max-height: 82vh; bottom: 0.5em; }
+}

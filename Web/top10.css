@@ -1,0 +1,100 @@
+/* PixPlus: Top 10 del día con números grandes (estilo Netflix). */
+.nfx-top10 {
+    --t10w: clamp(7.5rem, 13vw, 12rem);
+    --t10h: calc(var(--t10w) * 1.5);
+    margin-bottom: 1.5em;
+}
+.nfx-t10-wrap { position: relative; }
+.nfx-t10-track {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6em;
+    padding: 1em var(--sidePadding, 3.3%) 1em;
+    overflow-x: auto;
+    /* Con overflow-x:auto el navegador también vuelve desplazable la fila en vertical: la ruleta la movía unos píxeles
+       y cortaba los números y pósters. Se bloquea el vertical para que la ruleta siempre mueva la página. */
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+.nfx-t10-track::-webkit-scrollbar { display: none; }
+
+.nfx-t10-item {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    color: inherit;
+    text-decoration: none;
+    scroll-snap-align: start;
+    -webkit-tap-highlight-color: transparent;
+}
+.nfx-t10-num {
+    flex: 0 0 auto;
+    display: block;
+    font-family: 'Inter', 'Arial Black', Impact, system-ui, sans-serif;
+    /* Tamaño y solape salen de --t10w (rem/vw), no de em, para no depender del tamaño de letra del contenedor */
+    font-size: calc(var(--t10w) * 1.6);
+    font-weight: 900;
+    line-height: 0.75;
+    letter-spacing: -0.04em;
+    color: #0a0e19;   /* opaco: si fuera transparente se verían los trazos superpuestos de la tipografía */
+    /* El relleno se pinta encima del contorno: así no se ven las líneas internas de las cifras con trazos superpuestos (el 4).
+       El contorno es el doble de ancho porque la mitad interior queda tapada. */
+    -webkit-text-stroke: 0.036em rgba(176, 182, 194, 0.9);
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    margin-right: calc(var(--t10w) * -0.17);
+    user-select: none;
+    transition: -webkit-text-stroke-color 0.2s;
+}
+.nfx-t10-num.nfx-t10-two { letter-spacing: -0.02em; }
+.nfx-t10-poster {
+    position: relative;
+    z-index: 1;
+    display: block;
+    flex: 0 0 auto;
+    width: var(--t10w);
+    height: var(--t10h);
+    border-radius: var(--largeRadius, 1em);
+    background: #1f2937 center / cover no-repeat;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s;
+}
+.nfx-t10-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6em;
+    text-align: center;
+    font-weight: 700;
+    background: linear-gradient(160deg, #374151, #111827);
+}
+
+.nfx-t10-item:hover .nfx-t10-poster,
+.nfx-t10-item:focus-visible .nfx-t10-poster { transform: scale(1.05); }
+.nfx-t10-item:hover .nfx-t10-num,
+.nfx-t10-item:focus-visible .nfx-t10-num { -webkit-text-stroke-color: #fff; }
+
+.nfx-t10-arrow {
+    position: absolute;
+    top: 0.5em;
+    bottom: 1em;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    padding: 0;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+}
+.nfx-t10-arrow svg { width: 2em; height: 2em; }
+.nfx-t10-prev { left: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), transparent); }
+.nfx-t10-next { right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0.6), transparent); }
+@media (hover: hover) and (pointer: fine) {
+    .nfx-t10-wrap:hover .nfx-t10-arrow { display: flex; }
+}

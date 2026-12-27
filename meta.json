@@ -1,0 +1,13 @@
+{
+  "category": "General",
+  "changelog": "1.5: nuevo nombre PixPlus, imagen del plugin y ajuste del tiempo del carrusel.",
+  "description": "Tema oscuro (ElegantFin + Bubble Menu), Media Bar aleatoria, panel de episodios en el reproductor y marca propia, todo en uno.",
+  "guid": "8494f18f-6903-4e0b-aec2-83411120fbd4",
+  "imagePath": "image.png",
+  "name": "PixPlus",
+  "overview": "Tema, Media Bar y panel de episodios todo en uno.",
+  "owner": "AmCK177",
+  "targetAbi": "10.10.0.0",
+  "timestamp": "2026-12-14T00:00:00Z",
+  "version": "1.5.0.0"
+}

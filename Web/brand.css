@@ -1,0 +1,26 @@
+/* Marca personalizada: sustituye los logos de Jellyfin. Las rutas son relativas a /NetflixPlus/ */
+img[src*="icon-transparent.png"],
+img[src*="touchicon"],
+.MuiDrawer-root img[src*="icon"] {
+    content: url("brand/icon-transparent.png");
+    object-fit: contain;
+}
+img[src*="banner-light.png"],
+img[src*="banner-dark.png"] {
+    content: url("brand/banner.png");
+    object-fit: contain;
+}
+.pageTitleWithDefaultLogo,
+.pageTitleWithLogo {
+    background-image: url("brand/banner.png") !important;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: left center;
+}
+
+/* Menú del Panel de control: el logo llega con nombre de archivo con hash, se sustituye por posición */
+.MuiDrawer-root img,
+.adminDrawerLogo img {
+    content: url("brand/icon-transparent.png");
+    object-fit: contain;
+}

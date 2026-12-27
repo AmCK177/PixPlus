@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>PixPlus</title>
+</head>
+<body>
+<div id="NetflixPlusConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+     data-require="emby-button">
+    <div data-role="content">
+        <div class="content-primary">
+            <h2>PixPlus</h2>
+            <form id="NetflixPlusForm">
+                <style>
+                    .nfx-switch { display: inline-flex; align-items: center; gap: .9em; cursor: pointer; position: relative; }
+                    .nfx-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+                    .nfx-track { width: 3.6em; height: 2em; border-radius: 1em; background: #4b5563; position: relative; transition: background .2s; }
+                    .nfx-thumb { position: absolute; top: .25em; left: .25em; width: 1.5em; height: 1.5em; border-radius: 50%; background: #fff; transition: transform .2s; }
+                    .nfx-switch input:checked + .nfx-track { background: #22c55e; }
+                    .nfx-switch input:checked + .nfx-track .nfx-thumb { transform: translateX(1.6em); }
+                    .nfx-switch input:focus-visible + .nfx-track { outline: 2px solid #fff; outline-offset: 2px; }
+                    .nfx-range { display: flex; align-items: center; gap: 1.2em; max-width: 34em; }
+                    .nfx-range input[type=range] { flex: 1; height: 2em; cursor: pointer; accent-color: var(--activeColor, #775bf4); }
+                    .nfx-range-value { min-width: 6.5em; font-weight: 700; font-size: 1.15em; text-align: right; }
+                    .nfx-range-scale { display: flex; justify-content: space-between; max-width: 34em; opacity: .65; font-size: .85em; }
+                    .nfx-custom-btn { display: inline-flex !important; align-items: center; gap: .7em; width: auto !important; padding: .7em 1.4em !important; border-radius: 3em !important; border: 2px solid rgba(255,255,255,.25) !important; }
+                    .nfx-custom-btn.nfx-on { border-color: #fff !important; }
+                    .nfx-custom-dot { width: 1.4em; height: 1.4em; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: conic-gradient(#f43f5e, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #f43f5e); }
+                    .nfx-hidden-color { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+                    .nfx-credits { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid rgba(255,255,255,.15); opacity: .7; font-size: .85em; line-height: 1.6; }
+                    .nfx-select { padding: .7em 1em; min-width: 18em; border-radius: .6em; border: 1px solid rgba(255,255,255,.3); background: #374151; color: #fff; font: inherit; }
+                    .nfx-select:disabled { opacity: .5; }
+                    .nfx-extra { margin: 1.2em 0; }
+                    .nfx-sub { margin: .5em 0 0 4.4em; opacity: .9; }
+                    .nfx-small { min-width: 8em !important; margin-left: .5em; }
+                    #nfxNotice { display: none; margin: 1em 0; padding: .8em 1em; border-radius: .8em; background: rgba(234,179,8,.18); border: 1px solid rgba(234,179,8,.6); }
+                </style>
+
+                <h3>Tema CSS (ElegantFin + Bubble Menu)</h3>
+                <div class="fieldDescription">
+                    Al activarlo, el plugin reemplaza por completo el CSS de Panel de control &rarr; General &rarr; CSS personalizado
+                    (se guarda antes una copia de seguridad). Si ese CSS se edita a mano, el tema se marca como desactivado.
+                </div>
+                <div style="margin:1.2em 0;">
+                    <label class="nfx-switch">
+                        <input type="checkbox" id="nfxCssSwitch" />
+                        <span class="nfx-track"><span class="nfx-thumb"></span></span>
+                        <span id="nfxCssLabel">Activado</span>
+                    </label>
+                </div>
+                <div id="nfxNotice">
+                    Se detectó que el CSS personalizado fue editado, por eso el tema quedó <b>desactivado</b>.
+                    Al activarlo de nuevo se reemplazará todo el CSS por el del plugin.
+                </div>
+
+                <h3 style="margin-top:2em;">Color de fondo</h3>
+                <div class="fieldDescription">Elige un color de la paleta o crea uno propio. Solo se aplica con el tema activado.</div>
+
+                <div id="nfxSwatches" style="display:flex;flex-wrap:wrap;gap:1em;margin:1.2em 0;"></div>
+
+                <div style="position:relative;display:flex;align-items:center;gap:1em;margin:1em 0;flex-wrap:wrap;">
+                    <button is="emby-button" type="button" id="nfxCustomBtn" class="raised block nfx-custom-btn">
+                        <span class="nfx-custom-dot" id="nfxCustomDot"></span>
+                        <span>Personalizar color</span>
+                    </button>
+                    <input type="color" id="nfxColor" value="#1d2635" tabindex="-1" aria-hidden="true" class="nfx-hidden-color" />
+                    <span id="nfxCustomHint" style="opacity:.7;font-size:.9em;">Elige cualquier color con el selector</span>
+                </div>
+
+                <div id="nfxPreview"
+                     style="height:6em;border-radius:1em;margin:1em 0;border:1px solid rgba(255,255,255,.2);"></div>
+
+                <h3 style="margin-top:2em;">Tiempo entre imágenes (Media Bar)</h3>
+                <div class="fieldDescription">Cada cuántos segundos cambia la imagen del carrusel del inicio.</div>
+                <div class="nfx-range" style="margin-top:1em;">
+                    <input type="range" id="nfxInterval" min="3" max="30" step="1" value="9" />
+                    <span class="nfx-range-value" id="nfxIntervalValue">9 segundos</span>
+                </div>
+                <div class="nfx-range-scale"><span>3 s</span><span>10 s</span><span>20 s</span><span>30 s</span></div>
+
+                <h3 style="margin-top:2em;">Top 10 del inicio</h3>
+                <div class="fieldDescription">
+                    Muestra, debajo de &ldquo;A continuaci&oacute;n&rdquo;, un Top 10 con n&uacute;meros grandes al estilo Netflix.
+                    El g&eacute;nero cambia cada 24 horas (Acci&oacute;n, Acci&oacute;n y aventura, Animaci&oacute;n&hellip;). Si un g&eacute;nero tiene
+                    menos de 10 t&iacute;tulos con valoraci&oacute;n, se muestran solo los que haya.
+                </div>
+                <div style="margin:1.2em 0;">
+                    <label class="nfx-switch">
+                        <input type="checkbox" id="nfxTopSwitch" />
+                        <span class="nfx-track"><span class="nfx-thumb"></span></span>
+                        <span id="nfxTopLabel">Activado</span>
+                    </label>
+                </div>
+                <div style="margin:1em 0;">
+                    <label for="nfxTopSource" style="display:block;margin-bottom:.5em;">Ordenar el Top 10 seg&uacute;n</label>
+                    <select id="nfxTopSource" class="nfx-select">
+                        <option value="community">Valoraci&oacute;n de la comunidad</option>
+                        <option value="critics">Calificaci&oacute;n de los cr&iacute;ticos</option>
+                    </select>
+                    <div class="fieldDescription" style="margin-top:.5em;">
+                        La calificaci&oacute;n de cr&iacute;ticos solo existe si tus proveedores de metadatos la descargan; los t&iacute;tulos sin ella no entran al Top 10.
+                    </div>
+                </div>
+
+                <div style="margin:1.4em 0;">
+                    <label for="nfxTopCount" style="display:block;margin-bottom:.5em;">Cu&aacute;ntos Top 10 mostrar</label>
+                    <select id="nfxTopCount" class="nfx-select"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+                    <div class="fieldDescription" style="margin-top:.5em;">
+                        Cantidad m&aacute;xima en total. El primero va debajo de &ldquo;A continuaci&oacute;n&rdquo; y cada uno usa un g&eacute;nero distinto, que cambia cada 24 horas.
+                    </div>
+                </div>
+                <div style="margin:1.4em 0;">
+                    <label for="nfxTopEvery" style="display:block;margin-bottom:.5em;">Un nuevo Top 10 cada cu&aacute;ntas filas de &ldquo;Reciente en&hellip;&rdquo;</label>
+                    <select id="nfxTopEvery" class="nfx-select"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+                    <div class="fieldDescription" style="margin-top:.5em;">
+                        Con 3: Top 10, Reciente en Pel&iacute;culas, en Series, en Comedias, y despu&eacute;s otro Top 10. Si no hay filas suficientes para completar el grupo, ese Top 10 no se muestra.
+                    </div>
+                </div>
+
+                <div id="nfxIntroMissing" style="display:none;margin:1em 0;padding:.8em 1em;border-radius:.8em;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.6);">
+                    <b>Intro Skipper no est&aacute; instalado.</b> Sin &eacute;l, el bot&oacute;n &ldquo;Saltar intro&rdquo; no aparece, porque &eacute;l es quien detecta las intros.
+                    <div style="margin-top:.6em;">
+                        <button is="emby-button" type="button" id="nfxIntroInstall" class="raised button-submit block" style="width:auto;display:inline-block;"><span>Abrir cat&aacute;logo de plugins</span></button>
+                    </div>
+                    <div class="fieldDescription" style="margin-top:.5em;">Busca &ldquo;Intro Skipper&rdquo; en el cat&aacute;logo, inst&aacute;lalo y reinicia Jellyfin.</div>
+                </div>
+                <h3 style="margin-top:2em;">Extras estilo plataforma de streaming</h3>
+                <div class="fieldDescription">Cada extra se puede activar o desactivar por separado.</div>
+
+                <div class="nfx-extra">
+                    <label class="nfx-switch"><input type="checkbox" data-cfg="EnableNewBadges" /><span class="nfx-track"><span class="nfx-thumb"></span></span><span>Etiquetas &ldquo;Nuevo&rdquo; y &ldquo;Nuevo episodio&rdquo; en las tarjetas</span></label>
+                    <div class="nfx-sub">Se muestran durante
+                        <select class="nfx-select nfx-small" data-cfg="NewBadgeDays" data-int="1">
+                            <option value="3">3 d&iacute;as</option><option value="7">7 d&iacute;as</option><option value="14">14 d&iacute;as</option><option value="30">30 d&iacute;as</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="nfx-extra">
+                    <label class="nfx-switch"><input type="checkbox" data-cfg="EnableSkipButtons" /><span class="nfx-track"><span class="nfx-thumb"></span></span><span>Botones &ldquo;Saltar intro&rdquo; y &ldquo;Siguiente episodio&rdquo;</span></label>
+                    <div class="fieldDescription" style="margin-top:.4em;">
+                        Usa las marcas de intro y cr&eacute;ditos que guarda Jellyfin. Si Intro Skipper est&aacute; instalado, se usa su propio bot&oacute;n y este no aparece, para no duplicarlos. Sin marcas, no sale ning&uacute;n bot&oacute;n.
+                    </div>
+                </div>
+                <div class="nfx-extra">
+                    <label class="nfx-switch"><input type="checkbox" data-cfg="EnableProfilesScreen" /><span class="nfx-track"><span class="nfx-thumb"></span></span><span>Pantalla de perfiles &ldquo;&iquest;Qui&eacute;n est&aacute; viendo?&rdquo;</span></label>
+                </div>
+
+                <div class="fieldDescription" style="margin-top:1.5em;">Recarga la web de Jellyfin (Ctrl+F5) después de guardar.</div>
+                <br />
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Guardar</span></button>
+                <button is="emby-button" type="button" id="nfxReset" class="raised block"><span>Restablecer color original</span></button>
+
+                <div class="nfx-credits">
+                    PixPlus &copy; 2026 AmCK177 &middot; Licencia GPL-2.0<br />
+                    Basado en <b>ElegantFin</b> de lscambo13 (GPL-2.0) &middot;
+                    <a is="emby-linkbutton" class="button-link" href="https://github.com/lscambo13/ElegantFin" target="_blank" rel="noopener">github.com/lscambo13/ElegantFin</a><br />
+                    Iconos Material Design (Apache 2.0). M&aacute;s detalles en THIRD_PARTY_NOTICES.md.
+                </div>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '8494f18f-6903-4e0b-aec2-83411120fbd4';
+            var DEFAULT = '#1d2635';
+            var PRESETS = [
+                ['Azul noche', '#1d2635'],
+                ['Violeta oscuro', '#2b1f4d'],
+                ['Malva', '#3d2b4f'],
+                ['Azul medianoche', '#14213d'],
+                ['Petróleo', '#12343b'],
+                ['Verde bosque', '#17302a'],
+                ['Vino', '#3a1f2b'],
+                ['Gris carbón', '#262a30'],
+                ['Negro', '#121212']
+            ];
+            var page = document.querySelector('#NetflixPlusConfigPage');
+            var picker = page.querySelector('#nfxColor');
+            var preview = page.querySelector('#nfxPreview');
+            var box = page.querySelector('#nfxSwatches');
+            var customBtn = page.querySelector('#nfxCustomBtn');
+            var customDot = page.querySelector('#nfxCustomDot');
+            var CONIC = 'conic-gradient(#f43f5e, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #f43f5e)';
+
+            function dark(hex) {
+                var n = parseInt(hex.slice(1), 16);
+                var f = function (v) { return Math.round(v * 0.62); };
+                return 'rgb(' + f((n >> 16) & 255) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')';
+            }
+
+            function paint() {
+                var c = picker.value;
+                preview.style.background = 'linear-gradient(0deg,' + dark(c) + ' 35%,' + c + ')';
+                box.querySelectorAll('button').forEach(function (b) {
+                    var on = b.dataset.color.toLowerCase() === c.toLowerCase();
+                    b.style.outline = on ? '3px solid #fff' : '3px solid transparent';
+                });
+                var isPreset = PRESETS.some(function (p) { return p[1].toLowerCase() === c.toLowerCase(); });
+                customBtn.classList.toggle('nfx-on', !isPreset);
+                customDot.style.background = isPreset ? CONIC : c;
+            }
+
+            PRESETS.forEach(function (p) {
+                var item = document.createElement('div');
+                item.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:.4em;width:5.5em;';
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.dataset.color = p[1];
+                b.title = p[0];
+                b.setAttribute('aria-label', p[0]);
+                b.style.cssText = 'width:3.4em;height:3.4em;border-radius:50%;border:1px solid rgba(255,255,255,.3);cursor:pointer;outline-offset:2px;background:' + p[1];
+                b.addEventListener('click', function () { picker.value = p[1]; paint(); });
+                var label = document.createElement('span');
+                label.textContent = p[0];
+                label.style.cssText = 'font-size:.8em;text-align:center;';
+                item.appendChild(b);
+                item.appendChild(label);
+                box.appendChild(item);
+            });
+
+            customBtn.addEventListener('click', function () {
+                if (typeof picker.showPicker === 'function') {
+                    try { picker.showPicker(); return; } catch (e) { /* se usa el clic normal */ }
+                }
+                picker.click();
+            });
+            picker.addEventListener('input', paint);
+            picker.addEventListener('change', paint);
+            page.querySelector('#nfxReset').addEventListener('click', function () { picker.value = DEFAULT; paint(); });
+
+            var sw = page.querySelector('#nfxCssSwitch');
+            var swLabel = page.querySelector('#nfxCssLabel');
+            var notice = page.querySelector('#nfxNotice');
+            var loadedEnabled = true;
+            var rng = page.querySelector('#nfxInterval');
+            var rngLabel = page.querySelector('#nfxIntervalValue');
+            function paintRange() { rngLabel.textContent = rng.value + (rng.value === '1' ? ' segundo' : ' segundos'); }
+            rng.addEventListener('input', paintRange);
+
+            var topSw = page.querySelector('#nfxTopSwitch');
+            var topLabel = page.querySelector('#nfxTopLabel');
+            var topSrc = page.querySelector('#nfxTopSource');
+            var topCount = page.querySelector('#nfxTopCount');
+            var topEvery = page.querySelector('#nfxTopEvery');
+            function paintTop() {
+                topLabel.textContent = topSw.checked ? 'Activado' : 'Desactivado';
+                topSrc.disabled = !topSw.checked;
+                topCount.disabled = !topSw.checked;
+                topEvery.disabled = !topSw.checked;
+            }
+            topSw.addEventListener('change', paintTop);
+
+            function paintSwitch() { swLabel.textContent = sw.checked ? 'Activado' : 'Desactivado'; }
+            sw.addEventListener('change', paintSwitch);
+
+            function sync() {
+                return Promise.resolve(ApiClient.ajax({
+                    type: 'POST',
+                    url: ApiClient.getUrl('NetflixPlus/css/sync'),
+                    dataType: 'json'
+                })).catch(function () { /* se reintenta solo cada 15 s */ });
+            }
+
+            function load() {
+                return ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    loadedEnabled = !!c.EnableCssTheme;
+                    sw.checked = loadedEnabled;
+                    paintSwitch();
+                    notice.style.display = (!loadedEnabled && c.CssEditedNotice) ? 'block' : 'none';
+                    picker.value = /^#[0-9a-fA-F]{6}$/.test(c.BackgroundColor || '') ? c.BackgroundColor : DEFAULT;
+                    paint();
+                    rng.value = Math.min(30, Math.max(3, parseInt(c.MediaBarIntervalSeconds, 10) || 9));
+                    paintRange();
+                    topSw.checked = c.EnableTop10 !== false;
+                    topSrc.value = c.Top10Source === 'critics' ? 'critics' : 'community';
+                    topCount.value = String(Math.min(10, Math.max(1, c.Top10Count || 3)));
+                    topEvery.value = String(Math.min(10, Math.max(1, c.Top10EveryLibraries || 3)));
+                    paintTop();
+                    Array.prototype.forEach.call(page.querySelectorAll('[data-cfg]'), function (n) {
+                        var v = c[n.getAttribute('data-cfg')];
+                        if (n.type === 'checkbox') { n.checked = v !== false; }
+                        else if (v !== undefined && v !== null) { n.value = String(v); }
+                    });
+                });
+            }
+
+            // Aviso si falta Intro Skipper (solo se revisa; no se instala nada solo)
+            function checkIntroSkipper() {
+                var box = page.querySelector('#nfxIntroMissing');
+                return Promise.resolve(ApiClient.getJSON(ApiClient.getUrl('Plugins')))
+                    .then(function (plugins) {
+                        var found = (plugins || []).some(function (p) { return /intro\s*skipper/i.test(p.Name || ''); });
+                        box.style.display = found ? 'none' : '';
+                    })
+                    .catch(function () { box.style.display = 'none'; });
+            }
+            page.querySelector('#nfxIntroInstall').addEventListener('click', function () {
+                // Catálogo de plugins de Jellyfin (ruta de la versión 10.10; revisar en tu servidor)
+                location.hash = '#/dashboard/plugins/catalog';
+            });
+
+
+            // Idioma: si Jellyfin no está en español, los textos de este ajuste salen en inglés.
+            (function translateSettings(page) {
+                var lang = '';
+                try { lang = localStorage.getItem('language') || ''; } catch (e) { /* sin acceso */ }
+                if (!lang) { lang = document.documentElement.lang || navigator.language || 'en'; }
+                if (String(lang).toLowerCase().indexOf('es') === 0) { return; }
+                var EN = {"Activado": "Enabled", "Desactivado": "Disabled", "desactivado": "disabled", "Guardar": "Save", "Restablecer color original": "Reset original color", "Personalizar color": "Customize color", "Elige cualquier color con el selector": "Pick any color with the selector", "Color de fondo": "Background color", "Elige un color de la paleta o crea uno propio. Solo se aplica con el tema activado.": "Choose a color from the palette or create your own. Only applies when the theme is enabled.", "Tema CSS (ElegantFin + Bubble Menu)": "CSS theme (ElegantFin + Bubble Menu)", "Al activarlo, el plugin reemplaza por completo el CSS de Panel de control → General → CSS personalizado (se guarda antes una copia de seguridad). Si ese CSS se edita a mano, el tema se marca como desactivado.": "When enabled, the plugin fully replaces the CSS in Dashboard → General → Custom CSS (a backup is saved first). If that CSS is edited by hand, the theme is marked as disabled.", ". Al activarlo de nuevo se reemplazará todo el CSS por el del plugin.": ". When enabled again, all CSS will be replaced by the plugin's CSS.", "Se detectó que el CSS personalizado fue editado, por eso el tema quedó": "The custom CSS was edited, so the theme was", "Tiempo entre imágenes (Media Bar)": "Time between images (Media Bar)", "Cada cuántos segundos cambia la imagen del carrusel del inicio.": "How many seconds the home carousel image changes.", "9 segundos": "9 seconds", "10 s": "10 s", "14 días": "14 days", "20 s": "20 s", "3 días": "3 days", "3 s": "3 s", "30 días": "30 days", "30 s": "30 s", "7 días": "7 days", "Extras estilo plataforma de streaming": "Streaming-style extras", "Cada extra se puede activar o desactivar por separado.": "Each extra can be turned on or off separately.", "Etiquetas “Nuevo” y “Nuevo episodio” en las tarjetas": "“New” and “New episode” labels on cards", "Se muestran durante": "Shown for", "Botones “Saltar intro” y “Siguiente episodio”": "“Skip intro” and “Next episode” buttons", "Usa las marcas de intro y créditos que guarda Jellyfin. Si Intro Skipper está instalado, se usa su propio botón y este no aparece, para no duplicarlos. Sin marcas, no sale ningún botón.": "Uses the intro and credits markers saved by Jellyfin. If Intro Skipper is installed, its own button is used and this one does not appear, to avoid duplicates. Without markers, no button appears.", "Pantalla de perfiles “¿Quién está viendo?”": "“Who's watching?” profile screen", "Intro Skipper no está instalado.": "Intro Skipper is not installed.", "Sin él, el botón “Saltar intro” no aparece, porque él es quien detecta las intros.": "Without it, the “Skip intro” button does not appear, because it is the plugin that detects intros.", "Busca “Intro Skipper” en el catálogo, instálalo y reinicia Jellyfin.": "Search for “Intro Skipper” in the catalog, install it and restart Jellyfin.", "Abrir catálogo de plugins": "Open plugin catalog", "Top 10 del inicio": "Home Top 10", "Muestra, debajo de “A continuación”, un Top 10 con números grandes al estilo Netflix. El género cambia cada 24 horas (Acción, Acción y aventura, Animación…). Si un género tiene menos de 10 títulos con valoración, se muestran solo los que haya.": "Shows, below “Up next”, a Top 10 with large numbers in Netflix style. The genre changes every 24 hours (Action, Action & Adventure, Animation…). If a genre has fewer than 10 rated titles, only those available are shown.", "Cuántos Top 10 mostrar": "How many Top 10 lists to show", "Cantidad máxima en total. El primero va debajo de “A continuación” y cada uno usa un género distinto, que cambia cada 24 horas.": "Maximum total. The first goes below “Up next” and each one uses a different genre, which changes every 24 hours.", "Un nuevo Top 10 cada cuántas filas de “Reciente en…”": "A new Top 10 every how many “Recently added in…” rows", "Con 3: Top 10, Reciente en Películas, en Series, en Comedias, y después otro Top 10. Si no hay filas suficientes para completar el grupo, ese Top 10 no se muestra.": "With 3: Top 10, Recently added in Movies, in Series, in Comedies, and then another Top 10. If there are not enough rows to complete the group, that Top 10 is not shown.", "Ordenar el Top 10 según": "Sort the Top 10 by", "Valoración de la comunidad": "Community rating", "Calificación de los críticos": "Critics' rating", "La calificación de críticos solo existe si tus proveedores de metadatos la descargan; los títulos sin ella no entran al Top 10.": "Critics' ratings only exist if your metadata providers download them; titles without one are not included in the Top 10.", "Recarga la web de Jellyfin (Ctrl+F5) después de guardar.": "Reload the Jellyfin web (Ctrl+F5) after saving.", "Basado en": "Based on", "de lscambo13 (GPL-2.0) ·": "by lscambo13 (GPL-2.0) ·", "Iconos Material Design (Apache 2.0). Más detalles en THIRD_PARTY_NOTICES.md.": "Material Design icons (Apache 2.0). More details in THIRD_PARTY_NOTICES.md.", "PixPlus © 2026 AmCK177 · Licencia GPL-2.0": "PixPlus © 2026 AmCK177 · GPL-2.0 License"};
+                var walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, null);
+                var nodes = [], n;
+                while ((n = walker.nextNode())) { nodes.push(n); }
+                nodes.forEach(function (t) {
+                    var key = t.nodeValue.replace(/\s+/g, ' ').trim();
+                    if (!key) { return; }
+                    if (Object.prototype.hasOwnProperty.call(EN, key)) {
+                        t.nodeValue = t.nodeValue.replace(key, EN[key]);
+                    }
+                });
+            })(page);
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                checkIntroSkipper();
+                sync().then(load).then(function () { Dashboard.hideLoadingMsg(); });
+            });
+
+            page.querySelector('#NetflixPlusForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (sw.checked && !loadedEnabled &&
+                    !window.confirm('Al activar el tema se reemplazará TODO el CSS personalizado de Panel de control > General (se guarda una copia de seguridad). ¿Continuar?')) {
+                    return false;
+                }
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    if (sw.checked !== loadedEnabled) { c.CssEditedNotice = false; }
+                    c.EnableCssTheme = sw.checked;
+                    c.BackgroundColor = picker.value.toLowerCase() === DEFAULT ? '' : picker.value;
+                    c.MediaBarIntervalSeconds = parseInt(rng.value, 10) || 9;
+                    c.EnableTop10 = topSw.checked;
+                    c.Top10Source = topSrc.value === 'critics' ? 'critics' : 'community';
+                    c.Top10Count = parseInt(topCount.value, 10) || 3;
+                    c.Top10EveryLibraries = parseInt(topEvery.value, 10) || 3;
+                    Array.prototype.forEach.call(page.querySelectorAll('[data-cfg]'), function (n) {
+                        var k = n.getAttribute('data-cfg');
+                        if (n.type === 'checkbox') { c[k] = n.checked; }
+                        else { c[k] = parseInt(n.value, 10) || 1; }
+                    });
+                    return ApiClient.updatePluginConfiguration(pluginId, c);
+                }).then(function (r) {
+                    Dashboard.processPluginConfigurationUpdateResult(r);
+                    return sync();
+                }).then(load).then(function () { Dashboard.hideLoadingMsg(); });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
