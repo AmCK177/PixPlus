@@ -7,9 +7,15 @@ Todo en uno, sin depender de File Transformation ni JavaScript Injector.
     dotnet publish -c Release -o out
 
 ## Instalar
-1. Borra la carpeta anterior de `plugins` (`NetflixPlus_1.1.0.0` o `NetflixPlus_1.0.0.0`).
-2. Crea `plugins/NetflixPlus_1.5.0.0/` y copia dentro `out/Jellyfin.Plugin.NetflixPlus.dll`.
-3. Reinicia Jellyfin y recarga la web con Ctrl+F5.
+
+1. En Jellyfin, ve a **Panel de control → Complementos → Repositorios → Agregar repositorio**.
+2. Nombre: `PixPlus`
+3. URL: `https://raw.githubusercontent.com/AmCK177/PixPlus/main/manifest.json`
+4. Guarda, ve a **Catálogo**, busca **PixPlus** e instálalo.
+5. Reinicia Jellyfin y recarga la web con **Ctrl+F5**.
+6. Si el tema no se ve, activa **Tema CSS** en los ajustes de PixPlus.
+
+Compilar desde el código fuente solo es necesario para desarrolladores (requiere el SDK de .NET 8 o superior): `dotnet publish -c Release -o out`.
 
 ## Incluye
 - ElegantFin v26.06.06 (lscambo13, GPL-2.0) como base visual.
