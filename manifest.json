@@ -9,7 +9,6 @@
     "imageUrl": "https://raw.githubusercontent.com/AmCK177/PixPlus/main/image.png",
     "versions": [
       {
-{
 "version": "1.5.0.3",
 "changelog": "Corrección: Géneros funciona al volver al inicio con el icono de la casa.",
 "targetAbi": "10.10.0.0",
